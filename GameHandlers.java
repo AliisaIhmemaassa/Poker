@@ -11,8 +11,8 @@ public class GameHandlers {
         sortHand(hand);
     }
     public static void sortHand (ArrayList<Card> hand) {
-        hand.sort(Comparator.comparing(Card::getSuit)
-                        .thenComparing(Card::getValue));
+        hand.sort(Comparator.comparing(Card::getValue)
+                        .thenComparing(Card::getSuit));
     }
     public static void printHand (ArrayList<Card> hand) {
         StringBuilder sb = new StringBuilder();
