@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
 public class GameHandlers {
 
@@ -16,11 +14,12 @@ public class GameHandlers {
         hand.sort(Comparator.comparing(Card::getSuit)
                         .thenComparing(Card::getValue));
     }
-    public static void printHand(ArrayList<Card> hand) {
+    public static void printHand (ArrayList<Card> hand) {
         StringBuilder sb = new StringBuilder();
         for (Card card : hand) {
             sb.append(String.format("%22s", card));
         }
         System.out.println(sb);
     }
+
 }

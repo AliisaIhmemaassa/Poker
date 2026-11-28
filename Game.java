@@ -1,11 +1,9 @@
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Scanner;
 
 public class Game {
 
-    public static void swapem(ArrayList<Card> hand, Deck deck) {
+    public static void swapC(ArrayList<Card> hand, Deck deck) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Select to swap");
 
@@ -35,8 +33,8 @@ public class Game {
         GameHandlers.printHand(hand);
         System.out.println();
 
-        
-        swapem(hand, deck);
+
+        swapC(hand, deck);
 
 
         /*deck.sort();
