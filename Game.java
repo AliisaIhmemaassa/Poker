@@ -2,6 +2,14 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Game {
+    public static void printMenu(int balance, int gCount) {
+        String message = gCount == 0 ? "Pay poker?" : "Play againg?";
+        double aIncome = gCount == 0 ? 0 : Math.round((balance - 100.0) / gCount * 100) / 100.0;
+        System.out.println("---------------\n|    Poker    |\n---------------");
+        System.out.println("Balance: " + balance + " Games played: " + gCount + " Average income: " + aIncome + "\n");
+        System.out.println(message);
+        System.out.println("------   ------\n| Yes |   | No |\n------   ------");
+    }
 
     public static void swapC(ArrayList<Card> hand, Deck deck) {
         Scanner scanner = new Scanner(System.in);
@@ -22,20 +30,26 @@ public class Game {
     }
 
     public static void main(String[] args) {
-        Deck deck = new Deck();
-        deck.shuffle();
+        int gameCount = 0;
+        int balance = 100;
+        printMenu(balance, gameCount);
+        Scanner scanner = new Scanner(System.in);
+        String play = scanner.nextLine();
+        if (play.toLowerCase().equals("yes")) {
 
-        System.out.println(deck.toString());
+            Deck deck = new Deck();
+            deck.shuffle();
 
-        ArrayList<Card> hand = deck.deal(5);
-        System.out.println("Hand: ");
-        GameHandlers.sortHand(hand);
-        GameHandlers.printHand(hand);
-        System.out.println();
+            //System.out.println(deck.toString());
 
+            ArrayList<Card> hand = deck.deal(5);
+            System.out.println("Hand: ");
+            GameHandlers.sortHand(hand);
+            GameHandlers.printHand(hand);
+            System.out.println();
 
-        swapC(hand, deck);
-
+            swapC(hand, deck);
+        }
 
         /*deck.sort();
         System.out.println("\nDeck:\n" + deck.toString());*/
