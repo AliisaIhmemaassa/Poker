@@ -16,6 +16,7 @@ public class GameHandlers {
     }
     public static void printHand (ArrayList<Card> hand) {
         StringBuilder sb = new StringBuilder();
+        sb.append(String.format("%11s%22s%22s%22s%22s\n", "1", "2", "3", "4", "5"));
         for (Card card : hand) {
             sb.append(String.format("%22s", card));
         }

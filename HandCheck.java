@@ -9,7 +9,7 @@ public class HandCheck {
         boolean methodSignature(ArrayList<Card> h);
     }
 
-    public boolean getResult(ArrayList<Card> hand, FunctionPointer func, String funcStr) {
+    public boolean getResult(ArrayList<Card> hand, FunctionPointer func) {
         return func.methodSignature(hand);
     }
 
@@ -38,12 +38,18 @@ public class HandCheck {
         fString.add("Three of a Kind");
         fString.add("Two Pairs");
 
+        hand = new ArrayList<>();
+        hand.add(new Card(1, "Hearts"));
+        hand.add(new Card(2, "Clubs"));
+        hand.add(new Card(3, "Diamonds"));
+        hand.add(new Card(4, "Hearts"));
+        hand.add(new Card(5, "Hearts"));
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
 
         String match = "false";
         for (int i = 0; i < 7; i++) {
-            boolean r = getResult(hand, fPointer.get(i), fString.get(i));
+            boolean r = getResult(hand, fPointer.get(i));
             if (r) { match = fString.get(i); break; }
         }
         
@@ -70,7 +76,7 @@ public class HandCheck {
 
         if (Arrays.equals(v, new int[]{1, 10, 11, 12, 13})) { return true; }
         for (int i = 1; i < v.length; i++) {
-            if (v[i - 1] != v[i] + 1) { return false; }
+            if (v[i - 1] != v[i] - 1) { return false; }
         }
         return true;
     }
@@ -91,24 +97,14 @@ public class HandCheck {
         return hand.get(0).getValue() == hand.get(1).getValue() && hand.get(3).getValue() == hand.get(4).getValue() && (hand.get(0).getValue() == hand.get(2).getValue() || hand.get(4).getValue() == hand.get(2).getValue());
     }
     public boolean threeOfKind(ArrayList<Card> hand) {
-        boolean r = false;
-        int strike = 0;
-        OUTER:
+        int ref = 0;
         for (int i = 1; i < hand.size(); i++) {
-            if (hand.get(i -1).getValue() == hand.get(i).getValue()) {
-                r = true;
-            } else {
-                switch (strike) {
-                    case 0 -> strike = 1;
-                    case 1 -> strike = 2;
-                    default -> {
-                        r = false;
-                        break OUTER;
-                    }
-                }
+            if (ref != 0) {
+                if (hand.get(i).getValue() == ref) {return true;}
             }
+            else if (hand.get(i -1).getValue() == hand.get(i).getValue()) {ref = hand.get(i).getValue();} 
         }
-        return r;
+        return false;
     }
     public boolean pairs(ArrayList<Card> hand) {
         int pairs = 0;
