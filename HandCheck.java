@@ -56,17 +56,7 @@ public class HandCheck {
         return match;
     }
     public boolean straightFlush(ArrayList<Card> hand) {
-        int[] v = new int[hand.size()];
-        for (int i = 0; i < v.length; i++) {
-            v[i] = hand.get(i).getValue();
-        }
-
-        if (Arrays.equals(v, new int[]{1, 10, 11, 12, 13}) && hand.stream().map(Card::getSuit).distinct().count() == 1 ) { return true; }
-        for (int i = 1; i < v.length; i++) {
-            if (v[i - 1] != v[i] + 1) { return false; }
-            else if (hand.stream().map(Card::getSuit).distinct().count() != 1) { return false; }
-        }
-        return true;
+        return straight(hand) && flush(hand);
     }
     public boolean straight(ArrayList<Card> hand) {
         int[] v = new int[hand.size()];
@@ -84,14 +74,8 @@ public class HandCheck {
         return hand.stream().map(Card::getSuit).distinct().count() == 1;
     }
     public boolean fourOfKind(ArrayList<Card> hand) {
-        boolean r = false;
-        int strike = 0;
-        for (int i = 1; i < hand.size(); i++) {
-            if (hand.get(i -1).getValue() == hand.get(i).getValue()) {
-                r = true;
-            } else { if (strike == 0) {strike = 1;} else {r = false; break;}}
-        }
-        return r;
+        return hand.get(0).getValue() == hand.get(3).getValue()
+        || hand.get(1).getValue() == hand.get(4).getValue();
     }
     public boolean fullHouse(ArrayList<Card> hand) {
         return hand.get(0).getValue() == hand.get(1).getValue() && hand.get(3).getValue() == hand.get(4).getValue() && (hand.get(0).getValue() == hand.get(2).getValue() || hand.get(4).getValue() == hand.get(2).getValue());
