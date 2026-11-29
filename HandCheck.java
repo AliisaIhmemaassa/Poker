@@ -38,12 +38,12 @@ public class HandCheck {
         fString.add("Three of a Kind");
         fString.add("Two Pairs");
 
-        hand = new ArrayList<>();
+        /*hand = new ArrayList<>();
         hand.add(new Card(1, "Hearts"));
         hand.add(new Card(2, "Clubs"));
         hand.add(new Card(3, "Diamonds"));
         hand.add(new Card(4, "Hearts"));
-        hand.add(new Card(5, "Hearts"));
+        hand.add(new Card(5, "Hearts"));*/
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
 
