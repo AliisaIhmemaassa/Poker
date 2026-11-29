@@ -1,6 +1,6 @@
 # Poker
-JDK 17 + required
-Silly poker game
+- Silly poker game
+- JDK 17 + required
 
 ## Tests
 ### For tests install:
