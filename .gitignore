@@ -1,1 +1,7 @@
+#Files
 *.class
+
+#Folders
+.vscode
+lib
+out
