@@ -21,6 +21,7 @@ public class HandCheck {
         FunctionPointer pFullHouse = this::fullHouse;
         FunctionPointer pThreeK = this::threeOfKind;
         FunctionPointer pPairs = this::pairs;
+
         ArrayList<FunctionPointer> fPointer = new ArrayList<>();
         fPointer.add(pStrightFlush);
         fPointer.add(pStright);
@@ -29,6 +30,7 @@ public class HandCheck {
         fPointer.add(pFullHouse);
         fPointer.add(pThreeK);
         fPointer.add(pPairs);
+
         ArrayList<String> fString = new ArrayList<>();
         fString.add("Stright Flush");
         fString.add("Stright");
@@ -38,12 +40,6 @@ public class HandCheck {
         fString.add("Three of a Kind");
         fString.add("Two Pairs");
 
-        /*hand = new ArrayList<>();
-        hand.add(new Card(1, "Hearts"));
-        hand.add(new Card(2, "Clubs"));
-        hand.add(new Card(3, "Diamonds"));
-        hand.add(new Card(4, "Hearts"));
-        hand.add(new Card(5, "Hearts"));*/
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
 
@@ -52,7 +48,6 @@ public class HandCheck {
             boolean r = getResult(hand, fPointer.get(i));
             if (r) { match = fString.get(i); break; }
         }
-        
         return match;
     }
     public boolean straightFlush(ArrayList<Card> hand) {
@@ -98,7 +93,6 @@ public class HandCheck {
                 pairs ++;
             }
         }
-        if (pairs == 2) { return true; }
-        return false;
+        return pairs == 2;
     }
 }
