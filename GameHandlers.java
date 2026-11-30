@@ -50,7 +50,7 @@ public class GameHandlers {
         else {System.out.println("You won with a " + match + " " + amount + " $");}
         return amount;
     }
-    public static int printBet(int bet, int balance, Scanner scanner) {
+    public static int changeBet(int bet, int balance, Scanner scanner) {
         System.out.println("\nCurrent bet: " + bet);
         System.out.println("Select new bet:");
         System.out.println("----------   ----------\n| Custom |   | All in |\n----------   ----------");
@@ -94,17 +94,6 @@ public class GameHandlers {
     public static void printBankrupt() {
         System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
     }
-
-    /*public static int changeBet(int bet, int balance, Scanner scanner){
-        System.out.println("\nSelect new bet: ");
-        String sBet = scanner.nextLine().trim();
-        try {
-            int nBet = Integer.parseInt(sBet);
-            if (nBet > balance || nBet < 1) {System.out.println("Invalid bet"); if (scanner.hasNextLine()) scanner.nextLine(); return bet;}
-            bet = nBet;
-        } catch (NumberFormatException e) {System.out.println("Not a number: " + sBet); if (scanner.hasNextLine()) scanner.nextLine();}
-        return bet;
-    }*/
 
     public static void swapCardsInit(ArrayList<Card> hand, Deck deck, Scanner scanner) {
         System.out.println("Select to swap");
