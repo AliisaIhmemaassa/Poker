@@ -117,7 +117,7 @@ public class GameHandlers {
                         System.out.println("Not a number: " + token);
                     } 
                 }
-            }
+            } else {break OUTER;}
         }
         String swappedString = swappedCards.stream()
             .map(Card::toString)

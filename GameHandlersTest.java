@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -28,6 +29,9 @@ class GameHandlersTest {
     }
 
     // ---- changeBet ----
+    // changeBet loops until it gets a valid bet, "allin" or a cancel command, so every
+    // invalid input below is followed by "e" or a valid number. Otherwise the Scanner
+    // runs out of input and throws NoSuchElementException.
 
     private static int changeBet(String input, int currentBet, int balance) {
         return GameHandlers.changeBet(currentBet, balance, new Scanner(input));
@@ -44,24 +48,39 @@ class GameHandlersTest {
     }
 
     @Test
-    void changeBetRejectsMoreThanBalance() {
-        assertEquals(5, changeBet("101\n", 5, 100));
-    }
-
-    @Test
-    void changeBetRejectsZeroAndNegative() {
-        assertEquals(5, changeBet("0\n", 5, 100));
-        assertEquals(5, changeBet("-3\n", 5, 100));
-    }
-
-    @Test
-    void changeBetRejectsNonNumbers() {
-        assertEquals(5, changeBet("abc\n", 5, 100));
-    }
-
-    @Test
     void changeBetTrimsWhitespace() {
         assertEquals(7, changeBet("  7  \n", 1, 100));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"e", "no", "cancel", "c", "E", "  Cancel  "})
+    void changeBetCancelKeepsCurrentBet(String cancel) {
+        assertEquals(5, changeBet(cancel + "\n", 5, 100));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"allin", "ALLIN", "  AllIn  "})
+    void changeBetAllInUsesWholeBalance(String allIn) {
+        assertEquals(100, changeBet(allIn + "\n", 5, 100));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"101", "0", "-3", "abc", ""})
+    void changeBetRejectsInvalidInputThenCancels(String invalid) {
+        assertEquals(5, changeBet(invalid + "\ne\n", 5, 100));
+    }
+
+    @Test
+    void changeBetRetriesUntilValid() {
+        assertEquals(20, changeBet("101\n0\n-3\nabc\n20\n", 5, 100));
+    }
+
+    @Test
+    void changeBetConsumesExtraLineAfterSuccess() {
+        // After a successful change, the method swallows one line (the "press Enter" pause)
+        Scanner scanner = new Scanner("10\n\nnext\n");
+        assertEquals(10, GameHandlers.changeBet(1, 100, scanner));
+        assertEquals("next", scanner.nextLine());
     }
 
     // ---- sortHand ----

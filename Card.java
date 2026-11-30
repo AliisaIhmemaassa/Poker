@@ -18,11 +18,6 @@ public class Card {
     
     @Override
     public String toString() {
-        /*String s = "";
-        if (suit == "Diamonds") {s = "♦️";}
-        else if (suit == "Hearts") {s = "♥️";}
-        else if (suit == "Clubs") {s = "♣️";}
-        else if (suit == "Spades") {s = "♠️";}*/
         return value + " of " + suit;
     }
     
