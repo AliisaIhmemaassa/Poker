@@ -17,7 +17,7 @@ final class TestHands {
                 case 'S' -> "Spades";
                 default -> throw new IllegalArgumentException("Bad suit in: " + token);
             };
-            hand.add(new Card(value, suit)); // adjust if your Card constructor differs
+            hand.add(new Card(value, suit));
         }
         return hand;
     }

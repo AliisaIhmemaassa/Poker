@@ -13,6 +13,7 @@ public class Game {
         int bet = 1;
         OUTER:
         while (true) {
+            if (balance == 0) {GameHandlers.printBankrupt(); return;}
             GameHandlers.printMenu(balance, gameCount, bet, startMoney);
             String play = scanner.nextLine();
             if (play.trim().isEmpty()) {play = "yes";}
@@ -36,7 +37,7 @@ public class Game {
                 case "no":
                     break OUTER;
                 case "bet":
-                    bet = GameHandlers.changeBet(bet, balance, scanner);
+                    bet = GameHandlers.printBet(bet, balance, scanner);
                 default:
                     continue;
             }
