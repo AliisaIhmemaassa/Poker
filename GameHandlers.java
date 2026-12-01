@@ -3,6 +3,7 @@ import java.util.Comparator;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+
 public class GameHandlers {
 
     public static void swapCards (ArrayList<Card> hand, ArrayList<Card> swappedCards, Deck d) {
@@ -25,7 +26,7 @@ public class GameHandlers {
         System.out.println(sb);
     }
 
-        public static void printMenu(int balance, int gCount, int bet, int startMoney) {
+    public static void printMenu(int balance, int gCount, int bet, int startMoney) {
         String message = gCount == 0 ? "Pay poker? (Enter = Yes)" : "Play againg? (Yes/Enter)";
         //double aIncome = gCount == 0 ? 0 : Math.round((balance - 100.0) / gCount * 100) / 100.0;
         int income = balance - startMoney;
@@ -50,6 +51,65 @@ public class GameHandlers {
         else {System.out.println("You won with a " + match + " " + amount + " $");}
         return amount;
     }
+    public static void printBankrupt() {
+        System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
+    }
+
+
+    public static void printTable(ArrayList<Card> hand) {
+        int columnWidth = 18;
+        int totalWidth = columnWidth * hand.size();
+
+        StringBuilder sb = new StringBuilder();
+
+        String border = "+" + "-".repeat(totalWidth) + "+";
+
+        // Top border
+        sb.append(border).append("\n");
+
+        // Title
+        sb.append("|")
+        .append(center("YOUR HAND", totalWidth))
+        .append("|\n");
+
+        sb.append(border).append("\n");
+
+        // Card numbers
+        sb.append("|");
+        for (int i = 0; i < hand.size(); i++) {
+            sb.append(center("[" + (i + 1) + "]", columnWidth));
+        }
+        sb.append("|\n");
+
+        // Spacing
+        sb.append("|").append(" ".repeat(totalWidth)).append("|\n");
+
+        // Cards
+        sb.append("|");
+        for (Card card : hand) {
+            sb.append(center(card.toString(), columnWidth));
+        }
+        sb.append("|\n");
+
+        // Bottom border
+        sb.append(border);
+
+        System.out.println(sb);
+    }
+    private static String center(String text, int width) {
+        int padding = width - text.length();
+
+        if (padding <= 0) {
+            return text;
+        }
+
+        int left = padding / 2;
+        int right = padding - left;
+
+        return " ".repeat(left) + text + " ".repeat(right);
+    }
+
+
     public static int changeBet(int bet, int balance, Scanner scanner) {
         System.out.println("\nCurrent bet: " + bet);
         System.out.println("Select new bet:");
@@ -91,9 +151,7 @@ public class GameHandlers {
         }
         return bet;
     }
-    public static void printBankrupt() {
-        System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
-    }
+
 
     public static void swapCardsInit(ArrayList<Card> hand, Deck deck, Scanner scanner) {
         System.out.println("Select to swap");
@@ -126,7 +184,7 @@ public class GameHandlers {
         GameHandlers.swapCards(hand, swappedCards, deck);
 
 
-        GameHandlers.printHand(hand);
+        GameHandlers.printTable(hand);
     }
 
 }

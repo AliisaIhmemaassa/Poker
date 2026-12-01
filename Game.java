@@ -29,12 +29,12 @@ public class Game {
                     deck.shuffle();
                     ArrayList<Card> hand = deck.deal(5);
 
-                    System.out.println("Hand: ");
                     GameHandlers.sortHand(hand);
-                    GameHandlers.printHand(hand);
+                    GameHandlers.printTable(hand);
                     System.out.println();
                     
                     GameHandlers.swapCardsInit(hand, deck, scanner);
+                    System.out.println();
                     String match = hc.checkResult(hand);
                     balance += GameHandlers.printResult(match, bet);
 

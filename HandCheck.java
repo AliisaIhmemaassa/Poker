@@ -50,6 +50,8 @@ public class HandCheck {
         }
         return match;
     }
+
+    
     public boolean straightFlush(ArrayList<Card> hand) {
         return straight(hand) && flush(hand);
     }
