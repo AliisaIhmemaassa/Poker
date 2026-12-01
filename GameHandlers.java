@@ -6,13 +6,6 @@ import java.util.stream.Collectors;
 
 public class GameHandlers {
 
-    public static void swapCards (ArrayList<Card> hand, ArrayList<Card> swappedCards, Deck d) {
-        int n = swappedCards.size();
-        ArrayList<Card> newCards = d.deal(n);
-        hand.removeAll(swappedCards);
-        hand.addAll(newCards);
-        sortHand(hand);
-    }
     public static void sortHand (ArrayList<Card> hand) {
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
@@ -165,6 +158,7 @@ public class GameHandlers {
                     try {
                         int index = Integer.parseInt(token) - 1;
                         if (line.split("[\\s,]+").length > 4) { System.out.println("Select max 4 cards to swap"); swappedCards.clear(); break; }
+                        if (swappedCards.contains(hand.get(index))) { System.out.println("Card already selected: " + token); swappedCards.clear(); break; }
 
                         else if (index >= 0 && index < hand.size()) {
                             swappedCards.add(hand.get(index));
@@ -185,6 +179,13 @@ public class GameHandlers {
 
 
         GameHandlers.printTable(hand);
+    }
+    public static void swapCards (ArrayList<Card> hand, ArrayList<Card> swappedCards, Deck d) {
+        int n = swappedCards.size();
+        ArrayList<Card> newCards = d.deal(n);
+        hand.removeAll(swappedCards);
+        hand.addAll(newCards);
+        sortHand(hand);
     }
 
 }
