@@ -49,7 +49,25 @@ class GameHandlersTest {
 
     @Test
     void changeBetTrimsWhitespace() {
-        assertEquals(7, changeBet("  7  \n", 1, 100));
+        assertEquals(12, changeBet("  12  \n", 1, 100));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"9", "1"})
+    void changeBetRejectsBelowMinimumThenCancels(String bad) {
+        assertEquals(20, changeBet(bad + "\ne\n", 20, 100));
+    }
+
+    @Test
+    void changeBetAllowsBalanceBelowMinimumAsAllIn() {
+        // Typing exactly your balance counts as all-in, even when it's under the minimum
+        assertEquals(5, changeBet("5\n", 10, 5));
+    }
+
+    @Test
+    void changeBetIgnoresSpacesInsideNumber() {
+        // Spaces are stripped before parsing, so "1 5" means 15
+        assertEquals(15, changeBet("1 5\n", 10, 100));
     }
 
     @ParameterizedTest

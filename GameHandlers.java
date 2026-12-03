@@ -105,12 +105,12 @@ public class GameHandlers {
 
     public static int changeBet(int bet, int balance, Scanner scanner) {
         System.out.println("\nCurrent bet: " + bet);
-        System.out.println("Select new bet:");
-        System.out.println("----------   ----------\n| Custom |   | All In |\n----------   ----------");
+        System.out.println("Select new bet: (Min bet = 10$)");
+        System.out.println("----------   ----------\n| Custom |   | ALL IN |\n----------   ----------");
         System.out.println("\n(e = cancel)");
         OUTER: 
         while (true) {
-            String choice = scanner.nextLine().replace(" ","").toLowerCase();
+            String choice = scanner.nextLine().trim().toLowerCase().replace(" ","");
             switch (choice) {
                 case "e", "no", "cancel", "c" -> {
                     break OUTER;
@@ -124,8 +124,22 @@ public class GameHandlers {
                 default -> {
                     try {
                         int newBet = Integer.parseInt(choice);
-                        if (newBet > balance || newBet < 1) {
+                        if (newBet == balance) {
+                            bet = balance;
+                            System.out.println("ALL IN Current bet: " + bet);
+                            if (scanner.hasNextLine()) scanner.nextLine();
+                            break OUTER;
+                        }
+                        if (newBet < 1) {
                             System.out.println("Invalid bet"); 
+                            System.out.println("Enter valid number (e = exit)");
+                        }
+                        else if (newBet < 10) {
+                            System.out.println("Min bet = 10 $"); 
+                            System.out.println("Enter valid number (e = exit)");
+                        }
+                        else if (newBet > balance) {
+                            System.out.println("Not enough money"); 
                             System.out.println("Enter valid number (e = exit)");
                             System.out.println("Balance: " + balance);
                         }
@@ -158,15 +172,18 @@ public class GameHandlers {
                     try {
                         int index = Integer.parseInt(token) - 1;
                         if (line.split("[\\s,]+").length > 4) { System.out.println("Select max 4 cards to swap"); swappedCards.clear(); break; }
-                        if (swappedCards.contains(hand.get(index))) { System.out.println("Card already selected: " + token); swappedCards.clear(); break; }
 
-                        else if (index >= 0 && index < hand.size()) {
+                        if (index >= 0 && index < hand.size()) {
+                            if (swappedCards.contains(hand.get(index))) { System.out.println("Card already selected: " + token + " Select valid numbers:"); swappedCards.clear(); break; }
                             swappedCards.add(hand.get(index));
                             if (swappedCards.size() == line.split("[\\s,]+").length) {break OUTER;}
 
-                        } else { System.out.println("Invalid index: " + token); swappedCards.clear(); break; }
+                        } else { System.out.println("Invalid index: " + token + " Select valid numbers:"); swappedCards.clear(); break; }
+
                     } catch (NumberFormatException e) {
-                        System.out.println("Not a number: " + token);
+                        System.out.println("Not a number: " + token + " Select valid numbers:");
+                        swappedCards.clear();
+                        break;
                     } 
                 }
             } else {break OUTER;}

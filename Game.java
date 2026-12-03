@@ -10,10 +10,12 @@ public class Game {
         HandCheck hc = new HandCheck();
         int gameCount = 0;
         int balance = startMoney;
-        int bet = 1;
+        int bet = 10;
         OUTER:
         while (true) {
             if (balance == 0) {GameHandlers.printBankrupt(); return;}
+            if (bet < 10 && balance >= 10) {System.out.println("Min bet = 10$, bet changed to 10$"); bet = 10;}
+            else if (bet < 10 && balance < 10 && bet != balance) {System.out.println("Bet under min bet. Going ALL IN"); bet = balance;}
             GameHandlers.printMenu(balance, gameCount, bet, startMoney);
 
             String play = scanner.nextLine().trim();
