@@ -106,11 +106,11 @@ public class GameHandlers {
     public static int changeBet(int bet, int balance, Scanner scanner) {
         System.out.println("\nCurrent bet: " + bet);
         System.out.println("Select new bet:");
-        System.out.println("----------   ----------\n| Custom |   | All in |\n----------   ----------");
+        System.out.println("----------   ----------\n| Custom |   | All In |\n----------   ----------");
         System.out.println("\n(e = cancel)");
         OUTER: 
         while (true) {
-            String choice = scanner.nextLine().trim().toLowerCase();
+            String choice = scanner.nextLine().replace(" ","").toLowerCase();
             switch (choice) {
                 case "e", "no", "cancel", "c" -> {
                     break OUTER;

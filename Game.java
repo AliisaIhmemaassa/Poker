@@ -16,8 +16,8 @@ public class Game {
             if (balance == 0) {GameHandlers.printBankrupt(); return;}
             GameHandlers.printMenu(balance, gameCount, bet, startMoney);
 
-            String play = scanner.nextLine();
-            if (play.trim().isEmpty()) {play = "yes";}
+            String play = scanner.nextLine().trim();
+            if (play.isEmpty()) {play = "yes";}
 
             switch (play.toLowerCase()) {
                 case "yes":

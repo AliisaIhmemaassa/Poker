@@ -59,7 +59,7 @@ class GameHandlersTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"allin", "ALLIN", "  AllIn  "})
+    @ValueSource(strings = {"allin", "ALLIN", "  AllIn  ", "ALL IN"})
     void changeBetAllInUsesWholeBalance(String allIn) {
         assertEquals(100, changeBet(allIn + "\n", 5, 100));
     }
