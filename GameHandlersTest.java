@@ -25,7 +25,8 @@ class GameHandlersTest {
     })
     void printResultPaysCorrectMultiplier(String match, int multiplier) {
         int bet = 2;
-        assertEquals(bet * multiplier, GameHandlers.printResult(match, bet));
+        ArrayList<Card> hand = TestHands.hand("13H 5D 1S 5C 9H");
+        assertEquals(bet * multiplier, GameHandlers.printResult(match, bet, hand));
     }
 
     // ---- changeBet ----
