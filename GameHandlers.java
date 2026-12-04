@@ -19,15 +19,17 @@ public class GameHandlers {
         System.out.println(sb);
     }
 
+    /* -- Print Menu ---------------------------------------------------------------- */
+
     public static void printMenu(int balance, int gCount, int bet, int startMoney) {
-        String message = gCount == 0 ? "Pay poker? (Enter = Yes)" : "Play againg? (Yes/Enter)";
-        //double aIncome = gCount == 0 ? 0 : Math.round((balance - 100.0) / gCount * 100) / 100.0;
         int income = balance - startMoney;
-        System.out.println("---------------\n|    Poker    |\n---------------");
-        System.out.println("Balance: " + balance + " $ | Games played: " + gCount + "\nBet: " + bet + " | Income: " + income + " $\n");
-        System.out.println(message);
-        System.out.println("-------   ------   -------\n| Yes |   | No |   | Bet |\n-------   ------   -------");
+        String higherText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
+        String lowerText = "PLAY  |  QUIT  |  BET";
+        printBoard("POKER", higherText, lowerText);
     }
+
+    /* -- Print Result ---------------------------------------------------------------- */
+
     public static int printResult(String match, int bet) {
         int amount = switch (match) {
             case "Stright Flush" -> bet * 30;
@@ -48,10 +50,9 @@ public class GameHandlers {
         System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
     }
 
-
-    public static void printTable(ArrayList<Card> hand) {
+    public static void printBoard(String titleText, String higherText, String lowerText) {
         int columnWidth = 18;
-        int totalWidth = columnWidth * hand.size();
+        int totalWidth = columnWidth * 5; //hand.size()
 
         StringBuilder sb = new StringBuilder();
 
@@ -62,26 +63,22 @@ public class GameHandlers {
 
         // Title
         sb.append("|")
-        .append(center("YOUR HAND", totalWidth))
+        .append(center(titleText, totalWidth))
         .append("|\n");
 
         sb.append(border).append("\n");
 
-        // Card numbers
+        // Higher text
         sb.append("|");
-        for (int i = 0; i < hand.size(); i++) {
-            sb.append(center("[" + (i + 1) + "]", columnWidth));
-        }
+        sb.append(center(higherText, totalWidth));
         sb.append("|\n");
 
         // Spacing
         sb.append("|").append(" ".repeat(totalWidth)).append("|\n");
 
-        // Cards
+        // Lower text
         sb.append("|");
-        for (Card card : hand) {
-            sb.append(center(card.toString(), columnWidth));
-        }
+        sb.append(center(lowerText, totalWidth));
         sb.append("|\n");
 
         // Bottom border
@@ -89,6 +86,22 @@ public class GameHandlers {
 
         System.out.println(sb);
     }
+
+    public static void printTable(ArrayList<Card> hand) {
+        int columnWidth = 18;
+        StringBuilder sb1 = new StringBuilder();
+        StringBuilder sb2 = new StringBuilder();
+        for (int i = 0; i < hand.size(); i++) {
+            sb1.append(center("[" + (i + 1) + "]", columnWidth));
+        }
+        for (Card card : hand) {
+            sb2.append(center(card.toString(), columnWidth));
+        }
+        String higherText = sb1.toString();
+        String lowerText = sb2.toString();
+        printBoard("YOUR HAND", higherText, lowerText);
+    }
+
     private static String center(String text, int width) {
         int padding = width - text.length();
 
@@ -102,6 +115,7 @@ public class GameHandlers {
         return " ".repeat(left) + text + " ".repeat(right);
     }
 
+    /* -- Change Bet ---------------------------------------------------------------- */
 
     public static int changeBet(int bet, int balance, Scanner scanner) {
         System.out.println("\nCurrent bet: " + bet);
@@ -159,6 +173,7 @@ public class GameHandlers {
         return bet;
     }
 
+    /* -- Swap Cards ---------------------------------------------------------------- */
 
     public static void swapCardsInit(ArrayList<Card> hand, Deck deck, Scanner scanner) {
         System.out.println("Select to swap");

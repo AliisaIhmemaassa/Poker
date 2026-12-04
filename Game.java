@@ -22,7 +22,7 @@ public class Game {
             if (play.isEmpty()) {play = "yes";}
 
             switch (play.toLowerCase()) {
-                case "yes":
+                case "yes", "play":
                     gameCount ++;
                     if ((balance - bet) < 0) {System.out.println("Balance too low"); if (scanner.hasNextLine()) scanner.nextLine(); break;}
                     balance -= bet;
@@ -43,7 +43,7 @@ public class Game {
                     if (scanner.hasNextLine()) scanner.nextLine();
                     break;
 
-                case "no":
+                case "no", "q", "quit":
                     break OUTER;
 
                 case "bet":
