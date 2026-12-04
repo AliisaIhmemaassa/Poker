@@ -35,7 +35,7 @@ public class GameHandlers {
 
     /* -- Print Board ---------------------------------------------------------------- */
 
-    public static void printBoard(String titleText, String higherText, String lowerText) {
+    public static void printBoard(String titleText, String higherText, String lowerText, String middleText) {
         int columnWidth = 18;
         int totalWidth = columnWidth * 5; //hand.size()
 
@@ -58,8 +58,10 @@ public class GameHandlers {
         sb.append(center(higherText, totalWidth));
         sb.append("|\n");
 
-        // Spacing
-        sb.append("|").append(" ".repeat(totalWidth)).append("|\n");
+        // Spacing / Middle text
+        sb.append("|");
+        sb.append(center(middleText, totalWidth));
+        sb.append("|\n");
 
         // Lower text
         sb.append("|");
@@ -78,7 +80,7 @@ public class GameHandlers {
         int income = balance - startMoney;
         String higherText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
         String lowerText = "PLAY  |  QUIT  |  BET";
-        printBoard("POKER", higherText, lowerText);
+        printBoard("POKER", higherText, lowerText, "");
     }
 
     /* -- Print Table ---------------------------------------------------------------- */
@@ -95,38 +97,24 @@ public class GameHandlers {
         }
         String higherText = sb1.toString();
         String lowerText = sb2.toString();
-        printBoard("YOUR HAND", higherText, lowerText);
+        printBoard("YOUR HAND", higherText, lowerText, "");
     }
 
     /* -- Print Result ---------------------------------------------------------------- */
 
-    public static int printResult(String match, int bet) {
-        int amount = switch (match) {
-            case "Stright Flush" -> bet * 30;
-            case "Stright" -> bet * 4;
-            case "Flush" -> bet * 5;
-            case "Four of a Kind" -> bet * 15;
-            case "Full House" -> bet * 10;
-            case "Three of a Kind" -> bet * 3;
-            case "Two Pairs" -> bet * 3;
-            default -> 0;
-        };
- 
-        if (match.equals("false")) {System.out.println("No win this time");}
-        else {System.out.println("You won with a " + match + " " + amount + " $");}
-        
-        return amount;
-    }
-
-    public static int printResult2(String match, int bet, ArrayList<Card> hand) {
+    public static int printResult(String match, int bet, ArrayList<Card> hand) {
         int columnWidth = 18;
+        StringBuilder sb1 = new StringBuilder();
         StringBuilder sb2 = new StringBuilder();
+        for (int i = 0; i < hand.size(); i++) {
+            sb1.append(center("[" + (i + 1) + "]", columnWidth));
+        }
         for (Card card : hand) {
             sb2.append(center(card.toString(), columnWidth));
         }
 
         String title = "NO WIN";
-        String textHigher = "";
+        String textHigher = sb1.toString();
         String textLower = sb2.toString();
 
         int amount = switch (match) {
@@ -141,7 +129,7 @@ public class GameHandlers {
         };
  
         if (!match.equals("false")) {title = "YOU WON " + amount + " $"; textHigher = match.toUpperCase();}
-        printBoard(title, textHigher, textLower);
+        printBoard(title, textHigher, textLower, "");
         
         return amount;
     }
@@ -149,7 +137,7 @@ public class GameHandlers {
     /* -- Print Bankrupt ---------------------------------------------------------------- */
 
     public static void printBankrupt() {
-        System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
+        printBoard("GAME OVER", "", "", "You are bankrupt");
     }
 
     /* -- Change Bet ---------------------------------------------------------------- */
@@ -245,8 +233,5 @@ public class GameHandlers {
             .collect(Collectors.joining(" | "));
         System.out.println(swappedString);
         GameHandlers.swapCards(hand, swappedCards, deck);
-
-
-        //GameHandlers.printTable(hand);
     }
 }
