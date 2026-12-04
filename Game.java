@@ -38,7 +38,7 @@ public class Game {
                     GameHandlers.swapCardsInit(hand, deck, scanner);
                     System.out.println();
                     String match = hc.checkResult(hand);
-                    balance += GameHandlers.printResult(match, bet);
+                    balance += GameHandlers.printResult2(match, bet, hand);
 
                     if (scanner.hasNextLine()) scanner.nextLine();
                     break;

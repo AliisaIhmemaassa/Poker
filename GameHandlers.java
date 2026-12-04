@@ -6,49 +6,34 @@ import java.util.stream.Collectors;
 
 public class GameHandlers {
 
+    /* -- Helpers ------------------------------------------------------------------ */
+
     public static void sortHand (ArrayList<Card> hand) {
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
     }
-    public static void printHand (ArrayList<Card> hand) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.format("%11s%22s%22s%22s%22s\n", "1", "2", "3", "4", "5"));
-        for (Card card : hand) {
-            sb.append(String.format("%22s", card));
+
+    public static void swapCards (ArrayList<Card> hand, ArrayList<Card> swappedCards, Deck d) {
+        int n = swappedCards.size();
+        ArrayList<Card> newCards = d.deal(n);
+        hand.removeAll(swappedCards);
+        hand.addAll(newCards);
+        sortHand(hand);
+    }
+
+    private static String center(String text, int width) {
+        int padding = width - text.length();
+
+        if (padding <= 0) {
+            return text;
         }
-        System.out.println(sb);
+        int left = padding / 2;
+        int right = padding - left;
+
+        return " ".repeat(left) + text + " ".repeat(right);
     }
 
-    /* -- Print Menu ---------------------------------------------------------------- */
-
-    public static void printMenu(int balance, int gCount, int bet, int startMoney) {
-        int income = balance - startMoney;
-        String higherText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
-        String lowerText = "PLAY  |  QUIT  |  BET";
-        printBoard("POKER", higherText, lowerText);
-    }
-
-    /* -- Print Result ---------------------------------------------------------------- */
-
-    public static int printResult(String match, int bet) {
-        int amount = switch (match) {
-            case "Stright Flush" -> bet * 30;
-            case "Stright" -> bet * 4;
-            case "Flush" -> bet * 5;
-            case "Four of a Kind" -> bet * 15;
-            case "Full House" -> bet * 10;
-            case "Three of a Kind" -> bet * 3;
-            case "Two Pairs" -> bet * 3;
-            default -> 0;
-        };
- 
-        if (match.equals("false")) {System.out.println("No win this time");}
-        else {System.out.println("You won with a " + match + " " + amount + " $");}
-        return amount;
-    }
-    public static void printBankrupt() {
-        System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
-    }
+    /* -- Print Board ---------------------------------------------------------------- */
 
     public static void printBoard(String titleText, String higherText, String lowerText) {
         int columnWidth = 18;
@@ -87,6 +72,17 @@ public class GameHandlers {
         System.out.println(sb);
     }
 
+    /* -- Print Menu ---------------------------------------------------------------- */
+
+    public static void printMenu(int balance, int gCount, int bet, int startMoney) {
+        int income = balance - startMoney;
+        String higherText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
+        String lowerText = "PLAY  |  QUIT  |  BET";
+        printBoard("POKER", higherText, lowerText);
+    }
+
+    /* -- Print Table ---------------------------------------------------------------- */
+
     public static void printTable(ArrayList<Card> hand) {
         int columnWidth = 18;
         StringBuilder sb1 = new StringBuilder();
@@ -102,17 +98,58 @@ public class GameHandlers {
         printBoard("YOUR HAND", higherText, lowerText);
     }
 
-    private static String center(String text, int width) {
-        int padding = width - text.length();
+    /* -- Print Result ---------------------------------------------------------------- */
 
-        if (padding <= 0) {
-            return text;
+    public static int printResult(String match, int bet) {
+        int amount = switch (match) {
+            case "Stright Flush" -> bet * 30;
+            case "Stright" -> bet * 4;
+            case "Flush" -> bet * 5;
+            case "Four of a Kind" -> bet * 15;
+            case "Full House" -> bet * 10;
+            case "Three of a Kind" -> bet * 3;
+            case "Two Pairs" -> bet * 3;
+            default -> 0;
+        };
+ 
+        if (match.equals("false")) {System.out.println("No win this time");}
+        else {System.out.println("You won with a " + match + " " + amount + " $");}
+        
+        return amount;
+    }
+
+    public static int printResult2(String match, int bet, ArrayList<Card> hand) {
+        int columnWidth = 18;
+        StringBuilder sb2 = new StringBuilder();
+        for (Card card : hand) {
+            sb2.append(center(card.toString(), columnWidth));
         }
 
-        int left = padding / 2;
-        int right = padding - left;
+        String title = "NO WIN";
+        String textHigher = "";
+        String textLower = sb2.toString();
 
-        return " ".repeat(left) + text + " ".repeat(right);
+        int amount = switch (match) {
+            case "Stright Flush" -> bet * 30;
+            case "Stright" -> bet * 4;
+            case "Flush" -> bet * 5;
+            case "Four of a Kind" -> bet * 15;
+            case "Full House" -> bet * 10;
+            case "Three of a Kind" -> bet * 3;
+            case "Two Pairs" -> bet * 3;
+            default -> 0;
+        };
+ 
+        if (!match.equals("false")) {title = "YOU WON " + amount + " $"; textHigher = match.toUpperCase();}
+        printBoard(title, textHigher, textLower);
+        
+        return amount;
+    }
+
+    /* -- Print Bankrupt ---------------------------------------------------------------- */
+
+    public static void printBankrupt() {
+        System.out.println("----------------\n|  Game  over  |\n----------------\nYou are bankrupt\n");
     }
 
     /* -- Change Bet ---------------------------------------------------------------- */
@@ -206,18 +243,10 @@ public class GameHandlers {
         String swappedString = swappedCards.stream()
             .map(Card::toString)
             .collect(Collectors.joining(" | "));
-        System.out.println(swappedString + "\n");
+        System.out.println(swappedString);
         GameHandlers.swapCards(hand, swappedCards, deck);
 
 
-        GameHandlers.printTable(hand);
+        //GameHandlers.printTable(hand);
     }
-    public static void swapCards (ArrayList<Card> hand, ArrayList<Card> swappedCards, Deck d) {
-        int n = swappedCards.size();
-        ArrayList<Card> newCards = d.deal(n);
-        hand.removeAll(swappedCards);
-        hand.addAll(newCards);
-        sortHand(hand);
-    }
-
 }
