@@ -14,6 +14,7 @@ public class HandCheck {
     }
 
     public String checkResult (ArrayList<Card> hand) {
+        // Function pointers for each hand check method
         FunctionPointer pStrightFlush = this::straightFlush;
         FunctionPointer pStright = this::straight;
         FunctionPointer pFlush = this::flush;
@@ -40,6 +41,7 @@ public class HandCheck {
         fString.add("Three of a Kind");
         fString.add("Two Pairs");
 
+        // Sorted hand required for checking results
         hand.sort(Comparator.comparing(Card::getValue)
                         .thenComparing(Card::getSuit));
 
@@ -75,7 +77,8 @@ public class HandCheck {
         || hand.get(1).getValue() == hand.get(4).getValue();
     }
     public boolean fullHouse(ArrayList<Card> hand) {
-        return hand.get(0).getValue() == hand.get(1).getValue() && hand.get(3).getValue() == hand.get(4).getValue() && (hand.get(0).getValue() == hand.get(2).getValue() || hand.get(4).getValue() == hand.get(2).getValue());
+        return hand.get(0).getValue() == hand.get(1).getValue() && hand.get(3).getValue() == hand.get(4).getValue() 
+        && (hand.get(0).getValue() == hand.get(2).getValue() || hand.get(4).getValue() == hand.get(2).getValue());
     }
     public boolean threeOfKind(ArrayList<Card> hand) {
         int ref = 0;

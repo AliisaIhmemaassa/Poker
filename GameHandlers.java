@@ -6,6 +6,8 @@ import java.util.stream.Collectors;
 
 public class GameHandlers {
 
+    private static final int COLUMN_WIDTH = 18;
+
     /* -- Helpers ------------------------------------------------------------------ */
 
     public static void sortHand (ArrayList<Card> hand) {
@@ -36,8 +38,7 @@ public class GameHandlers {
     /* -- Print Board ---------------------------------------------------------------- */
 
     public static void printBoard(String titleText, String higherText, String lowerText, String middleText) {
-        int columnWidth = 18;
-        int totalWidth = columnWidth * 5; //hand.size()
+        int totalWidth = COLUMN_WIDTH * 5; //hand.size()
 
         StringBuilder sb = new StringBuilder();
 
@@ -86,14 +87,13 @@ public class GameHandlers {
     /* -- Print Table ---------------------------------------------------------------- */
 
     public static void printTable(ArrayList<Card> hand) {
-        int columnWidth = 18;
         StringBuilder sb1 = new StringBuilder();
         StringBuilder sb2 = new StringBuilder();
         for (int i = 0; i < hand.size(); i++) {
-            sb1.append(center("[" + (i + 1) + "]", columnWidth));
+            sb1.append(center("[" + (i + 1) + "]", COLUMN_WIDTH));
         }
         for (Card card : hand) {
-            sb2.append(center(card.toString(), columnWidth));
+            sb2.append(center(card.toString(), COLUMN_WIDTH));
         }
         String higherText = sb1.toString();
         String lowerText = sb2.toString();
@@ -103,14 +103,13 @@ public class GameHandlers {
     /* -- Print Result ---------------------------------------------------------------- */
 
     public static int printResult(String match, int bet, ArrayList<Card> hand) {
-        int columnWidth = 18;
         StringBuilder sb1 = new StringBuilder();
         StringBuilder sb2 = new StringBuilder();
         for (int i = 0; i < hand.size(); i++) {
-            sb1.append(center("[" + (i + 1) + "]", columnWidth));
+            sb1.append(center("[" + (i + 1) + "]", COLUMN_WIDTH));
         }
         for (Card card : hand) {
-            sb2.append(center(card.toString(), columnWidth));
+            sb2.append(center(card.toString(), COLUMN_WIDTH));
         }
 
         String title = "NO WIN";
@@ -201,20 +200,24 @@ public class GameHandlers {
     /* -- Swap Cards ---------------------------------------------------------------- */
 
     public static void swapCardsInit(ArrayList<Card> hand, Deck deck, Scanner scanner) {
-        System.out.println("Select to swap");
+        System.out.println("Select up to 4 cards to swap. (cards 1 - 5, separated by spaces or commas)");
 
         ArrayList<Card> swappedCards = new ArrayList<>();
         OUTER:
         while (true) {
             String line = scanner.nextLine().trim();
+            // Empty line skips swapping
             if (!line.isEmpty()) {
                 for (String token : line.split("[\\s,]+")) {
                     try {
                         int index = Integer.parseInt(token) - 1;
+                        // Check if the user selected more than 4 cards to swap
                         if (line.split("[\\s,]+").length > 4) { System.out.println("Select max 4 cards to swap"); swappedCards.clear(); break; }
 
                         if (index >= 0 && index < hand.size()) {
+                            // Check if the card has already been selected for swapping
                             if (swappedCards.contains(hand.get(index))) { System.out.println("Card already selected: " + token + " Select valid numbers:"); swappedCards.clear(); break; }
+                            
                             swappedCards.add(hand.get(index));
                             if (swappedCards.size() == line.split("[\\s,]+").length) {break OUTER;}
 
@@ -232,6 +235,7 @@ public class GameHandlers {
             .map(Card::toString)
             .collect(Collectors.joining(" | "));
         System.out.println(swappedString);
+
         GameHandlers.swapCards(hand, swappedCards, deck);
     }
 }

@@ -52,8 +52,8 @@ public class Deck {
         return dealtCards;
     }
 
-    public void remove(ArrayList<Card> cl) {
-        cards.removeAll(cl);
+    public void removeCards(ArrayList<Card> cardList) {
+        cards.removeAll(cardList);
     }
 
 }

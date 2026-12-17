@@ -1,7 +1,9 @@
 #Files
 *.class
+Raportti.md
 
 #Folders
 .vscode
 lib
 out
+
