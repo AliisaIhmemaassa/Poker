@@ -11,11 +11,12 @@ in lib folder
 ### Run with:
 1.
 ```powershell
-javac -cp lib\junit-platform-console-standalone-1.10.2.jar -d out *.java
+javac -cp lib\junit-platform-console-standalone-1.10.2.jar -d out *.java tests\*.java
 ```
+
 if above doesnt work
 ```powershell
-javac -encoding UTF-8 -cp lib\junit-platform-console-standalone-1.10.2.jar -d out *.java
+javac -encoding UTF-8 -cp lib\junit-platform-console-standalone-1.10.2.jar -d out *.java tests\*.java
 ```
 2.
 ```powershell
