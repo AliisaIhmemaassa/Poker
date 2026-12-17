@@ -37,7 +37,7 @@ public class GameHandlers {
 
     /* -- Print Board ---------------------------------------------------------------- */
 
-    public static void printBoard(String titleText, String higherText, String lowerText, String middleText) {
+    public static void printBoard(String titleText, String highText, String lowText, String middleText) {
         int totalWidth = COLUMN_WIDTH * 5; //hand.size()
 
         StringBuilder sb = new StringBuilder();
@@ -56,7 +56,7 @@ public class GameHandlers {
 
         // Higher text
         sb.append("|");
-        sb.append(center(higherText, totalWidth));
+        sb.append(center(highText, totalWidth));
         sb.append("|\n");
 
         // Spacing / Middle text
@@ -66,7 +66,7 @@ public class GameHandlers {
 
         // Lower text
         sb.append("|");
-        sb.append(center(lowerText, totalWidth));
+        sb.append(center(lowText, totalWidth));
         sb.append("|\n");
 
         // Bottom border
@@ -79,9 +79,9 @@ public class GameHandlers {
 
     public static void printMenu(int balance, int gCount, int bet, int startMoney) {
         int income = balance - startMoney;
-        String higherText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
-        String lowerText = "PLAY  |  QUIT  |  BET";
-        printBoard("POKER", higherText, lowerText, "");
+        String highText = "Balance: " + balance + " $ | Bet: " + bet + "$ | Income: " + income + " $ | Games played: " + gCount;
+        String lowText = "PLAY  |  QUIT  |  BET";
+        printBoard("POKER", highText, lowText, "");
     }
 
     /* -- Print Table ---------------------------------------------------------------- */
@@ -95,9 +95,9 @@ public class GameHandlers {
         for (Card card : hand) {
             sb2.append(center(card.toString(), COLUMN_WIDTH));
         }
-        String higherText = sb1.toString();
-        String lowerText = sb2.toString();
-        printBoard("YOUR HAND", higherText, lowerText, "");
+        String highText = sb1.toString();
+        String lowText = sb2.toString();
+        printBoard("YOUR HAND", highText, lowText, "");
     }
 
     /* -- Print Result ---------------------------------------------------------------- */
@@ -113,22 +113,22 @@ public class GameHandlers {
         }
 
         String title = "NO WIN";
-        String textHigher = sb1.toString();
-        String textLower = sb2.toString();
+        String highText = sb1.toString();
+        String lowText = sb2.toString();
 
         int amount = switch (match) {
-            case "Stright Flush" -> bet * 30;
-            case "Stright" -> bet * 4;
-            case "Flush" -> bet * 5;
-            case "Four of a Kind" -> bet * 15;
-            case "Full House" -> bet * 10;
-            case "Three of a Kind" -> bet * 3;
-            case "Two Pairs" -> bet * 3;
-            default -> 0;
+            case "Stright Flush"    -> bet * 30;
+            case "Stright"          -> bet * 4;
+            case "Flush"            -> bet * 5;
+            case "Four of a Kind"   -> bet * 15;
+            case "Full House"       -> bet * 10;
+            case "Three of a Kind"  -> bet * 3;
+            case "Two Pairs"        -> bet * 3;
+            default                 -> 0;
         };
- 
-        if (!match.equals("false")) {title = "YOU WON " + amount + " $"; textHigher = match.toUpperCase();}
-        printBoard(title, textHigher, textLower, "");
+
+        if (!match.equals("false")) {title = "YOU WON " + amount + " $"; highText = match.toUpperCase();}
+        printBoard(title, highText, lowText, "");
         
         return amount;
     }
@@ -155,7 +155,7 @@ public class GameHandlers {
                 }
                 case "allin" -> {
                     bet = balance;
-                    System.out.println("Current bet: " + bet);
+                    System.out.println("ALL IN Current bet: " + bet);
                     if (scanner.hasNextLine()) scanner.nextLine();
                     break OUTER;
                 }
